@@ -23,13 +23,27 @@ The sample project uses 20 admissions (patients P301–P320) and synthetic labor
 
 ## Architecture
 
-```text
-Admissions CSV ─┐
-                ├─> Pandas ETL ─> DIM_DATE ───────────┐
-Lab reports CSV ┘               DIM_WARD ────────────┤
-                                DIM_DIAGNOSIS ────────┤
-                                                     └─> FACT_ADMISSIONS ─> Oracle SQL analysis
-```
+Admissions CSV ──┐
+                 ├──> BRONZE: Raw data
+Lab Reports CSV ─┘
+                         │
+                         ▼
+              SILVER: Cleaned and standardized data
+                         │
+                         ▼
+                 GOLD: Oracle data warehouse
+                  ┌──────┼───────────┐
+                  ▼      ▼           ▼
+              DIM_DATE DIM_WARD DIM_DIAGNOSIS
+                  └──────┼───────────┘
+                         ▼
+                 FACT_ADMISSIONS
+                         │
+                         ▼
+              Power BI semantic model
+                         │
+                         ▼
+              Reports and dashboards
 
 The fact table grain is **one row per admission**.
 
